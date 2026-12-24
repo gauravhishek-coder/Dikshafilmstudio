@@ -178,6 +178,48 @@ body.modal-open .sticky{display:none}
  html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}
  .btn,.filter,.v-play,.reel-poster-btn{transition:none}
 }
+/* ===== HERO START ANIMATION (pehle ~5 second, motion-first) ===== */
+@keyframes navDrop{from{opacity:0;transform:translateY(-26px)}to{opacity:1;transform:none}}
+.nav{animation:navDrop .8s cubic-bezier(.22,1,.36,1) both}
+.hero-title{position:relative}
+.hero-title .wline{display:block;overflow:hidden;padding:.06em 0 .1em;margin:-.06em 0 -.1em}
+.hero-title .wword{display:inline-block;animation:wordUp 1s cubic-bezier(.16,1.2,.3,1) both;animation-delay:var(--d,0s);will-change:transform}
+@keyframes wordUp{from{opacity:0;transform:translateY(115%) rotate(4deg)}60%{opacity:1}to{opacity:1;transform:none}}
+.hero-title::after{content:"";display:block;width:min(220px,55%);height:8px;border-radius:999px;margin-top:20px;background:linear-gradient(90deg,var(--blue),#6aa6ff);box-shadow:0 6px 16px rgba(31,107,255,.35);transform-origin:left;animation:barGrow 1.1s cubic-bezier(.22,1,.36,1) 1.55s both}
+@keyframes barGrow{from{transform:scaleX(0);opacity:0}to{transform:scaleX(1);opacity:1}}
+.hero-sub{animation:subIn 1s cubic-bezier(.22,1,.36,1) 1.45s both}
+@keyframes subIn{from{opacity:0;transform:translateY(26px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+.hero-cta .btn{animation:btnPop .85s cubic-bezier(.16,1.4,.3,1) both}
+.hero-cta .btn:nth-child(1){animation-delay:1.95s}
+.hero-cta .btn:nth-child(2){animation-delay:2.2s}
+@keyframes btnPop{from{opacity:0;transform:translateY(34px) scale(.88)}to{opacity:1;transform:none}}
+.hero-photo{overflow:visible;animation:photoSettle 1.7s cubic-bezier(.16,1.15,.3,1) 1.15s both}
+.hero-photo>img{border-radius:26px}
+@keyframes photoSettle{from{opacity:0;transform:scale(.9) rotate(3.5deg) translateY(44px)}to{opacity:1;transform:none}}
+.hero-photo figcaption{animation:subIn .9s cubic-bezier(.22,1,.36,1) 2.9s both;z-index:3}
+/* floating sample poster cards — udte hue aakar rukte hain */
+.float-card{position:absolute;width:66px;aspect-ratio:9/15;border-radius:16px;overflow:hidden;z-index:4;pointer-events:none;border:3px solid #fff;box-shadow:0 14px 30px rgba(16,18,22,.28);animation:cardFly 1.6s cubic-bezier(.16,1.25,.3,1) both;animation-delay:var(--d,2s)}
+.float-card img{width:100%;height:100%;object-fit:cover}
+.float-card .fc-tag{position:absolute;left:5px;bottom:5px;background:rgba(16,18,22,.88);color:#fff;font-size:8.5px;font-weight:800;letter-spacing:.04em;padding:3px 7px;border-radius:999px}
+.fc-1{top:-16px;left:-10px;--r:-8deg;--fx:-150px;--fy:-120px}
+.fc-2{top:34%;right:-14px;--r:7deg;--fx:170px;--fy:-60px}
+.fc-3{bottom:-18px;right:34px;--r:-5deg;--fx:90px;--fy:160px}
+.fc-4{display:none;bottom:16%;left:-30px;--r:6deg;--fx:-180px;--fy:80px}
+@keyframes cardFly{from{opacity:0;transform:translate(var(--fx),var(--fy)) rotate(calc(var(--r) * 4)) scale(.55)}55%{opacity:1}to{opacity:1;transform:translate(0,0) rotate(var(--r)) scale(1)}}
+@media(min-width:820px){.float-card{width:84px}.fc-4{display:block}.fc-1{left:-34px}.fc-2{right:-30px}}
+@media(prefers-reduced-motion:reduce){
+ .nav,.hero-title .wword,.hero-title::after,.hero-sub,.hero-cta .btn,.hero-photo,.hero-photo figcaption,.float-card{animation:none!important;opacity:1!important;transform:none!important;filter:none!important}
+ .float-card{transform:rotate(var(--r))!important}
+}
+
+/* ===== BGM music button (pill, kone me) ===== */
+.bgm-btn{position:fixed;right:16px;bottom:calc(86px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:41;display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);cursor:pointer;background:#fff;color:var(--ink);font-weight:800;font-size:13px;padding:11px 16px;border-radius:999px;box-shadow:0 10px 26px rgba(16,18,22,.18);animation:btnPop .85s cubic-bezier(.16,1.4,.3,1) 3.4s both}
+.bgm-btn:active{transform:scale(.96)}
+.bgm-btn .bgm-ico{font-size:16px;line-height:1;color:var(--blue)}
+.bgm-btn.off{color:var(--faint)}
+.bgm-btn.off .bgm-ico{color:var(--faint);text-decoration:line-through}
+@media(min-width:820px){.bgm-btn{bottom:24px;right:24px}}
+@media(prefers-reduced-motion:reduce){.bgm-btn{animation:none!important;opacity:1!important;transform:none!important}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -200,16 +242,20 @@ body.modal-open .sticky{display:none}
  <div class="hero">
   <div class="hero-grid">
    <div>
-    <h1 class="reveal">Diksha Films<br><span class="accent">Studio</span></h1>
-    <p class="hero-sub reveal">Reels, podcast, ads aur business videos ke liye <b>premium motion graphics editing</b>. Strong hook, word-by-word captions aur script-matched B-roll ke saath — video <b>end tak engaging</b> rehta hai.</p>
-    <div class="hero-cta reveal">
+    <h1 class="hero-title" aria-label="Diksha Films Studio"><span class="wline" aria-hidden="true"><span class="wword" style="--d:.15s">Diksha</span> <span class="wword" style="--d:.5s">Films</span></span><span class="wline" aria-hidden="true"><span class="wword accent" style="--d:.9s">Studio</span></span></h1>
+    <p class="hero-sub">Reels, podcast, ads aur business videos ke liye <b>premium motion graphics editing</b>. Strong hook, word-by-word captions aur script-matched B-roll ke saath — video <b>end tak engaging</b> rehta hai.</p>
+    <div class="hero-cta">
      <a class="btn btn-dark" href="#work"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5-13-7.5z"/></svg>Sample Work Dekho</a>
      <a class="btn btn-wa" href="https://wa.me/917805908660" target="_blank" rel="noopener" aria-label="WhatsApp par DM karo, +91 7805908660"><svg class="wa-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>DM karo — +91 7805908660</a>
     </div>
    </div>
-   <figure class="hero-photo reveal">
+   <figure class="hero-photo">
     <img src="assets/img/abhishek-studio.webp" alt="Abhishek Gour apne white studio me baithe hue, peeche wall par golden neon me Diksha Films Studio likha hai" width="760" height="1315" fetchpriority="high"/>
     <figcaption>Abhishek Gour — Founder &amp; Editor</figcaption>
+    <span class="float-card fc-1" style="--d:2.15s" aria-hidden="true"><img src="assets/posters/1B9MLKUEBick03NxbN_1ARVh_n8u4pBx2.jpg" alt="" loading="lazy" decoding="async"/><span class="fc-tag">PODCAST</span></span>
+    <span class="float-card fc-2" style="--d:2.5s" aria-hidden="true"><img src="assets/posters/1mz7czGhTaTb01CxEwoTkaQW8byQENqGo.jpg" alt="" loading="lazy" decoding="async"/><span class="fc-tag">REAL ESTATE</span></span>
+    <span class="float-card fc-3" style="--d:2.85s" aria-hidden="true"><img src="assets/posters/131JG_fG7r0BMt1PSXsOZapdqpuw3uXuG.jpg" alt="" loading="lazy" decoding="async"/><span class="fc-tag">SOLAR</span></span>
+    <span class="float-card fc-4" style="--d:3.15s" aria-hidden="true"><img src="assets/posters/19STp0S7EpJXGWwH_avxk1dlAOlgkJLT0.jpg" alt="" loading="lazy" decoding="async"/><span class="fc-tag">ADS</span></span>
    </figure>
   </div>
  </div>
@@ -333,6 +379,8 @@ body.modal-open .sticky{display:none}
  </div>
 </div>
 
+<audio id="bgmAudio" src="assets/bgm.mp3" loop preload="none"></audio>
+<button type="button" class="bgm-btn off" id="bgmBtn" aria-pressed="false" aria-label="Music chalu karo"><span class="bgm-ico" aria-hidden="true">♪</span><span id="bgmLabel">Music</span></button>
 <div class="sticky"><a class="btn btn-wa" href="https://wa.me/917805908660" target="_blank" rel="noopener" aria-label="WhatsApp par DM karo, +91 7805908660"><svg class="wa-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>DM karo — +91 7805908660</a></div>
 
 <script>
@@ -548,6 +596,29 @@ body.modal-open .sticky{display:none}
   else if(e.key==='ArrowRight')step(1);
   else if(e.key==='ArrowLeft')step(-1);
  });
+})();
+</script>
+<script>
+/* ===== BGM: pehle tap/scroll par loop shuru, video play par pause ===== */
+(function(){
+ var bgm=document.getElementById('bgmAudio'),btn=document.getElementById('bgmBtn'),label=document.getElementById('bgmLabel');
+ if(!bgm||!btn)return;
+ var userOff=false,started=false,fadeTimer=null;
+ bgm.volume=0;
+ function anyVideoPlaying(){var v=document.querySelectorAll('video');for(var i=0;i<v.length;i++){if(!v[i].paused&&!v[i].ended)return true;}return false;}
+ function setBtn(on){btn.classList.toggle('off',!on);btn.setAttribute('aria-pressed',on?'true':'false');btn.setAttribute('aria-label',on?'Music band karo':'Music chalu karo');label.textContent=on?'Music On':'Music';}
+ function fadeTo(target,done){clearInterval(fadeTimer);var step=target>bgm.volume?0.05:-0.07;fadeTimer=setInterval(function(){var v=bgm.volume+step;if((step>0&&v>=target)||(step<0&&v<=target)){bgm.volume=target;clearInterval(fadeTimer);if(done)done();}else{bgm.volume=Math.max(0,Math.min(1,v));}},40);}
+ function startBgm(){if(userOff||anyVideoPlaying()||document.hidden)return;var pr;try{pr=bgm.play();}catch(e){return;}if(pr&&pr.then){pr.then(function(){started=true;if(userOff||anyVideoPlaying()){bgm.pause();return;}setBtn(true);fadeTo(0.35);}).catch(function(){});}else{started=true;setBtn(true);fadeTo(0.35);}}
+ function pauseBgm(){if(bgm.paused)return;fadeTo(0,function(){bgm.pause();});}
+ function firstGesture(){startBgm();}
+ ['pointerdown','touchstart','keydown'].forEach(function(ev){document.addEventListener(ev,firstGesture,{passive:true});});
+ document.addEventListener('scroll',firstGesture,{passive:true});
+ btn.addEventListener('click',function(e){e.stopPropagation();if(started&&!userOff){userOff=true;pauseBgm();setBtn(false);}else{userOff=false;started=true;setBtn(true);startBgm();}});
+ document.querySelectorAll('video').forEach(function(v){
+  v.addEventListener('play',function(){pauseBgm();});
+  ['pause','ended'].forEach(function(ev){v.addEventListener(ev,function(){setTimeout(function(){if(started&&!userOff&&!anyVideoPlaying())startBgm();},60);});});
+ });
+ document.addEventListener('visibilitychange',function(){if(document.hidden){pauseBgm();}else if(started&&!userOff){startBgm();}});
 })();
 </script>
 </body>

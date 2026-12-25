@@ -5,7 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
 <meta name="color-scheme" content="light"/>
 <meta name="description" content="Diksha Films Studio — video editing agency by Abhishek Gour. Reels, podcast, ads, real estate, solar aur motion graphics editing."/>
-<link rel="icon" href="data:,"/>
+<link rel="manifest" href="manifest.webmanifest"/>
+<meta name="theme-color" content="#101216"/>
+<meta name="mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="default"/>
+<meta name="apple-mobile-web-app-title" content="Diksha Films"/>
+<link rel="apple-touch-icon" href="assets/icons/icon-192.png"/>
+<link rel="icon" type="image/png" href="assets/icons/icon-192.png"/>
 <link rel="preload" as="image" href="assets/img/abhishek-studio.webp" fetchpriority="high"/>
 <link rel="preload" as="image" href="assets/img/poster-sprite.webp"/>
 <title>Diksha Films Studio — Video Editing Agency</title>
@@ -233,10 +240,28 @@ body.modal-open .sticky{display:none}
 @keyframes neonPage{0%,100%{opacity:0}12%,55%{opacity:1}80%{opacity:.45}}
 body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;background:radial-gradient(ellipse 90% 55% at 50% 0%,rgba(31,107,255,.20),transparent 65%),radial-gradient(ellipse 70% 45% at 85% 30%,rgba(255,140,20,.16),transparent 65%),radial-gradient(ellipse 80% 50% at 10% 85%,rgba(31,107,255,.14),transparent 65%);animation:neonPage 5s ease-in-out both}
 @media(prefers-reduced-motion:reduce){.hero-title .wword,.hero-cta .btn,.hero-photo>img{animation:none!important;text-shadow:none!important}body::before{display:none}}
+
+/* PWA download app */
+.pwa-btn{position:absolute;top:76px;right:16px;z-index:30;display:inline-flex;align-items:center;gap:7px;min-height:42px;padding:9px 15px;border:0;border-radius:999px;background:var(--ink);color:#fff;font-weight:800;font-size:13.5px;box-shadow:0 8px 22px rgba(16,18,22,.28)}
+.pwa-btn svg{width:16px;height:16px}
+.pwa-pop{position:fixed;inset:0;z-index:90;display:none;align-items:flex-end;justify-content:center;background:rgba(16,18,22,.45);padding:16px}
+.pwa-pop.open{display:flex}
+.pwa-card{background:#fff;border-radius:24px;padding:24px 22px;max-width:400px;width:100%;box-shadow:0 24px 60px rgba(0,0,0,.3)}
+.pwa-card h3{font-size:20px;margin-bottom:12px}
+.pwa-card ol{margin:0 0 18px;padding-left:22px;color:var(--muted);font-weight:600}
+.pwa-card li{margin:7px 0}
+.pwa-close{width:100%;min-height:50px;border:0;border-radius:999px;background:var(--ink);color:#fff;font-weight:800}
+@media(min-width:900px){.pwa-btn{top:84px;right:28px}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
+<button class="pwa-btn" id="pwaBtn" type="button" aria-label="Download App"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m6 11 6 6 6-6"/><path d="M4 21h16"/></svg>Download App</button>
+<div class="pwa-pop" id="pwaPop" role="dialog" aria-modal="true" aria-label="Home Screen par add karo">
+<div class="pwa-card"><h3>Home Screen par add karo</h3>
+<ol><li>Neeche <b>Share</b> button dabao (chaukor dabbe se upar teer wala)</li><li><b>"Add to Home Screen"</b> chuno</li><li>Upar <b>Add</b> dabao — website app jaise Home Screen par aa jayegi</li></ol>
+<button class="pwa-close" id="pwaClose" type="button">Samajh gaya</button></div></div>
+
 <header class="nav">
  <div class="nav-in">
   <a class="brand" href="#top" aria-label="Diksha Films Studio — home">
@@ -634,6 +659,20 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;ba
   ['pause','ended'].forEach(function(ev){v.addEventListener(ev,function(){setTimeout(function(){if(started&&!userOff&&!anyVideoPlaying())startBgm();},60);});});
  });
  document.addEventListener('visibilitychange',function(){if(document.hidden){pauseBgm();}else if(started&&!userOff){startBgm();}});
+})();
+</script>
+<script>
+(function(){
+var deferred=null;
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;});
+var btn=document.getElementById('pwaBtn'),pop=document.getElementById('pwaPop');
+btn.addEventListener('click',function(){
+  if(deferred){deferred.prompt();deferred.userChoice.then(function(){deferred=null;});}
+  else{pop.classList.add('open');}
+});
+document.getElementById('pwaClose').addEventListener('click',function(){pop.classList.remove('open');});
+pop.addEventListener('click',function(e){if(e.target===pop)pop.classList.remove('open');});
+if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}
 })();
 </script>
 </body>
